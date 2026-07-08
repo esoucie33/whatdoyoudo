@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatDoYouDo | Build your profile</title>
+    <meta
+      name="description"
+      content="Upload a broad resume, describe your recent projects, and share a link for work attestations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <div class="container top-nav__inner">
+        <a href="index.html" class="top-nav__link">Overview</a>
+        <a href="profile.html" class="top-nav__link top-nav__link--active">Build profile</a>
+      </div>
+    </nav>
+
+    <header class="hero hero--compact hero--profile">
+      <div class="container hero__content hero__content--profile">
+        <div class="brand-bar">
+          <img src="logo.svg" alt="IntePros logo" class="logo" />
+          <span class="brand-bar__divider">×</span>
+          <span class="plugin-name">WhatDoYouDo</span>
+        </div>
+        <p class="eyebrow">Candidate profile</p>
+        <h1>Build a profile that reflects real work.</h1>
+        <p class="hero__text">
+          This is the separate candidate flow: upload a resume that is not tailored to any one role,
+          describe your last five projects, and invite former or current teammates to attest your work.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="index.html">Back to overview</a>
+          <a class="button button--secondary" href="#attest">Send attestation link</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container grid grid--stacked">
+          <div class="panel">
+            <h2>Resume upload</h2>
+            <p>Upload a general résumé that captures your full experience without trying to match one job description.</p>
+            <label class="upload-box" for="resume-upload">
+              <span>Drop your résumé here or click to browse</span>
+              <input id="resume-upload" type="file" />
+            </label>
+          </div>
+
+          <div class="panel">
+            <h2>Last 5 projects</h2>
+            <p>Describe the work, your ownership, and the impact you made in each project.</p>
+            <div class="project-list">
+              <div class="project-card">
+                <h3>Project 1</h3>
+                <textarea placeholder="What was the goal, what did you own, and what changed because of your work?"></textarea>
+              </div>
+              <div class="project-card">
+                <h3>Project 2</h3>
+                <textarea placeholder="What was the goal, what did you own, and what changed because of your work?"></textarea>
+              </div>
+              <div class="project-card">
+                <h3>Project 3</h3>
+                <textarea placeholder="What was the goal, what did you own, and what changed because of your work?"></textarea>
+              </div>
+              <div class="project-card">
+                <h3>Project 4</h3>
+                <textarea placeholder="What was the goal, what did you own, and what changed because of your work?"></textarea>
+              </div>
+              <div class="project-card">
+                <h3>Project 5</h3>
+                <textarea placeholder="What was the goal, what did you own, and what changed because of your work?"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="attest" class="section section--alt section--profile-accent">
+        <div class="container panel panel--wide">
+          <h2>Attestation requests</h2>
+          <p>Send a simple request to former or current teammates, managers, or clients who can confirm your work.</p>
+          <div class="attest-box">
+            <textarea class="attest-textarea" placeholder="Enter email addresses, one per line or separated by commas"></textarea>
+          </div>
+          <div class="attest-box">
+            <input type="text" value="https://intepros.com/attest/your-name" aria-label="Attestation link" />
+            <button type="button">Copy link</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

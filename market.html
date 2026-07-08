@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatDoYouDo | Talent marketplace</title>
+    <meta
+      name="description"
+      content="See validated candidate cards on a map for talent acquisition teams and hiring managers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <div class="container top-nav__inner">
+        <a href="index.html" class="top-nav__link">Overview</a>
+        <a href="profile.html" class="top-nav__link">Build profile</a>
+        <a href="market.html" class="top-nav__link top-nav__link--active">Talent map</a>
+      </div>
+    </nav>
+
+    <header class="hero hero--compact hero--market">
+      <div class="container hero__content hero__content--market">
+        <div class="brand-bar">
+          <img src="logo.svg" alt="IntePros logo" class="logo" />
+          <span class="brand-bar__divider">×</span>
+          <span class="plugin-name">WhatDoYouDo</span>
+        </div>
+        <p class="eyebrow">For hiring teams</p>
+        <h1>See validated candidates where they actually are.</h1>
+        <p class="hero__text">
+          This view turns real resumes, recent projects, and attested work into compact candidate cards on a map so talent acquisition teams and hiring managers can discover people who are genuinely proven.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#market-view">Explore the market</a>
+          <a class="button button--secondary" href="profile.html">See candidate flow</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="market-view" class="section">
+        <div class="container">
+            <div class="market-shell">
+              <div class="market-controls">
+                <input id="zip-input" type="text" placeholder="Enter ZIP code (e.g. 10011)" aria-label="ZIP code" />
+                <select id="category-select" aria-label="Main category">
+                  <option value="">All categories</option>
+                  <option>Engineering</option>
+                  <option>PMO</option>
+                  <option>Sales</option>
+                  <option>Finance</option>
+                  <option>Legal</option>
+                </select>
+                <select id="subcategory-select" aria-label="Subcategory" class="hidden">
+                  <option value="">Any</option>
+                  <option>App dev</option>
+                  <option>Infrastructure</option>
+                  <option>Civil</option>
+                  <option>Mechanical</option>
+                  <option>Data</option>
+                </select>
+                <button id="market-search">Search</button>
+                <div id="match-count" class="match-count">Showing 3</div>
+              </div>
+            <div class="market-map">
+              <div class="map-marker marker-one" data-index="0" data-zip="10011"></div>
+              <div class="map-marker marker-two" data-index="1" data-zip="07097"></div>
+              <div class="map-marker marker-three" data-index="2" data-zip="11373"></div>
+              <div class="map-ring"></div>
+              <div class="map-center">Talent map</div>
+            </div>
+            <div class="market-cards">
+              <article class="market-card" data-index="0" data-zip="10011" data-categories="engineering,app dev,data">
+                <div class="market-card__top">
+                  <h3>Alicia Lee</h3>
+                  <span class="market-badge">Validated</span>
+                </div>
+                <p>Senior Product Engineer • 8 years • Brooklyn</p>
+                <ul>
+                  <li>Led 3 product builds across B2B SaaS</li>
+                  <li>Attested by former product lead</li>
+                  <li>Resume and project history verified</li>
+                </ul>
+              </article>
+              <article class="market-card" data-index="1" data-zip="07097" data-categories="engineering,data,infrastructure">
+                <div class="market-card__top">
+                  <h3>Marcus Kim</h3>
+                  <span class="market-badge">Validated</span>
+                </div>
+                <p>Staff Data Lead • 12 years • Jersey City</p>
+                <ul>
+                  <li>Built analytics platform from zero</li>
+                  <li>Owned reporting and infrastructure</li>
+                  <li>Attested by current engineering leader</li>
+                </ul>
+              </article>
+              <article class="market-card" data-index="2" data-zip="11373" data-categories="pmo,operations">
+                <div class="market-card__top">
+                  <h3>Sofia Rivera</h3>
+                  <span class="market-badge">Validated</span>
+                </div>
+                <p>Operations Strategist • 10 years • Queens</p>
+                <ul>
+                  <li>Scaled go-to-market ops for startup teams</li>
+                  <li>Lead on cross-functional execution</li>
+                  <li>Backed by peer and manager attestations</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function(){
+          const zipInput = document.getElementById('zip-input');
+          const categorySelect = document.getElementById('category-select');
+          const subcategorySelect = document.getElementById('subcategory-select');
+          const searchBtn = document.getElementById('market-search');
+          const matchCount = document.getElementById('match-count');
+
+          const cards = Array.from(document.querySelectorAll('.market-card'));
+          const markers = Array.from(document.querySelectorAll('.market-map .map-marker'));
+
+          function normalize(s){ return (s||'').toString().toLowerCase(); }
+
+          function updateVisibility(){
+            const zip = normalize(zipInput.value).replace(/\D/g,'');
+            const main = normalize(categorySelect.value);
+            const sub = normalize(subcategorySelect.value);
+            let shown = 0;
+
+            cards.forEach(card => {
+              const cardZip = normalize(card.dataset.zip||'');
+              const cats = normalize(card.dataset.categories||'');
+              let matchZip = true;
+              if(zip){
+                // simple demo: match on first 3 zip digits or exact
+                matchZip = cardZip.startsWith(zip.slice(0,3)) || cardZip === zip;
+              }
+
+              let matchCat = true;
+              if(main){
+                if(main === 'engineering' && sub){
+                  matchCat = cats.includes(sub);
+                } else {
+                  matchCat = cats.includes(main) || cats.includes(main.replace(/\s+/g,''));
+                }
+              }
+
+              const show = matchZip && matchCat;
+              card.style.display = show ? '' : 'none';
+              const idx = card.dataset.index;
+              const marker = markers.find(m=>m.dataset.index===idx);
+              if(marker) marker.style.display = show ? '' : 'none';
+              if(show) shown++;
+            });
+
+            matchCount.textContent = `Showing ${shown}`;
+          }
+
+          categorySelect.addEventListener('change', e=>{
+            if(e.target.value === 'Engineering'){
+              subcategorySelect.classList.remove('hidden');
+            } else {
+              subcategorySelect.classList.add('hidden');
+              subcategorySelect.value = '';
+            }
+          });
+
+          searchBtn.addEventListener('click', updateVisibility);
+          // initial
+          updateVisibility();
+        })();
+      </script>
+    </main>
+  </body>
+</html>
